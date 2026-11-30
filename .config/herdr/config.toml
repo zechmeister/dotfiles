@@ -19,9 +19,6 @@ sidebar_start_collapsed = true
 sidebar_collapsed_mode = "compact"
 mouse_capture = false
 
-[ui.sidebar.agents]
-rows = []
-
 [ui.sidebar.spaces]
 row_gap = 0
 rows = [
