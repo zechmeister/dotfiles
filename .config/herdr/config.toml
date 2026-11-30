@@ -17,7 +17,7 @@ navigate_pane_up = "up"
 agent_panel_sort = "spaces"
 sidebar_start_collapsed = true
 sidebar_collapsed_mode = "compact"
-mouse_capture = false
+mouse_capture = true
 
 [ui.sidebar.spaces]
 row_gap = 0
