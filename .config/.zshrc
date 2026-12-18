@@ -103,9 +103,16 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+# Lazy-load nvm: sourcing it slows every shell start by ~0.3 s.
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+node_versions=($NVM_DIR/versions/node/*(N/nOn))
+(( $#node_versions )) && path=($node_versions[1]/bin $path)
+unset node_versions
+nvm() {
+  unset -f nvm
+  \. "$NVM_DIR/nvm.sh"
+  nvm "$@"
+}
 
 alias vim="nvim"
 alias tf="tofu"
